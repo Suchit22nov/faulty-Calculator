@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FraudShield - Online Fraud Protection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+        }
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1;
+        }
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+            margin: 80px auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            padding: 32px 24px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #00ffd0;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-shadow: 0 2px 8px #000;
+        }
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            color: #fff;
+            text-shadow: 0 1px 4px #000;
+        }
+        input, button {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin: 8px 0;
+            width: 90%;
+            font-size: 1rem;
+            outline: none;
+        }
+        input {
+            background: #fff;
+            color: #222;
+        }
+        button {
+            background: linear-gradient(90deg, #00ffd0 0%, #00bfff 100%);
+            color: #222;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #00bfff 0%, #00ffd0 100%);
+        }
+        .result {
+            margin-top: 18px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ffeb3b;
+            text-shadow: 0 1px 4px #000;
+        }
+        .tips {
+            margin-top: 32px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 16px;
+            color: #fff;
+            text-align: left;
+            font-size: 0.98rem;
+        }
+        .tips ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 30px 8px;
+                padding: 18px 6px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <h1>🛡️ FraudShield</h1>
+        <p>Stay safe online! Instantly check if a website or email is suspicious.<br>Protect yourself from scams and frauds with enthusiasm!</p>
+        <input type="text" id="inputField" placeholder="Enter website URL or email address">
+        <button onclick="checkFraud()">Check Now 🚀</button>
+        <div class="result" id="result"></div>
+        <div class="tips">
+            <strong>📝 Quick Safety Tips:</strong>
+            <ul>
+                <li>Never share your passwords or OTPs.</li>
+                <li>Check for HTTPS and padlock in URLs.</li>
+                <li>Beware of urgent or threatening messages.</li>
+                <li>Verify sender's email before clicking links.</li>
+            </ul>
+        </div>
+    </div>
+    <script>
+        function checkFraud() {
+            const input = document.getElementById('inputField').value.trim();
+            const result = document.getElementById('result');
+            if (!input) {
+                result.textContent = "Please enter a website or email to check!";
+                result.style.color = "#ffeb3b";
+                return;
+            }
+            // Simple heuristic checks
+            const suspiciousWords = ['login', 'verify', 'update', 'secure', 'bank', 'paypal', 'account', 'free', 'urgent'];
+            let isSuspicious = false;
+            let reason = "";
+
+            // Email check
+            if (input.includes('@')) {
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input)) {
+                    isSuspicious = true;
+                    reason = "Invalid email format.";
+                } else if (suspiciousWords.some(word => input.toLowerCase().includes(word))) {
+                    isSuspicious = true;
+                    reason = "Email contains suspicious keywords.";
+                }
+            } else {
+                // URL check
+                try {
+                    const url = new URL(input.startsWith('http') ? input : 'https://' + input);
+                    if (!url.hostname.match(/\./)) {
+                        isSuspicious = true;
+                        reason = "URL seems invalid.";
+                    }
+                    if (!url.protocol.startsWith('https')) {
+                        isSuspicious = true;
+                        reason = "Website is not using HTTPS.";
+                    }
+                    if (suspiciousWords.some(word => url.hostname.toLowerCase().includes(word))) {
+                        isSuspicious = true;
+                        reason = "URL contains suspicious keywords.";
+                    }
+                } catch {
+                    isSuspicious = true;
+                    reason = "Invalid URL format.";
+                }
+            }
+
+            if (isSuspicious) {
+                result.textContent = "⚠️ Warning: This might be a fraudulent or suspicious site/email! (" + reason + ")";
+                result.style.color = "#ff5252";
+            } else {
+                result.textContent = "✅ Looks safe! But always stay alert and double-check.";
+                result.style.color = "#00ffd0";
+            }
+        }
+    </script>
+</body>
+</html>

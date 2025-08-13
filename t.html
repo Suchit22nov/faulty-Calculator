@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Tracker App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 24px 32px 32px 32px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 8px 14px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s;
+        }
+        li.completed {
+            text-decoration: line-through;
+            color: #888;
+            background: #e0e0e0;
+        }
+        .actions button {
+            background: #dc3545;
+            margin-left: 8px;
+            font-size: 14px;
+            padding: 4px 8px;
+        }
+        .actions button.complete {
+            background: #28a745;
+        }
+        .actions button.complete:hover {
+            background: #218838;
+        }
+        .actions button:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Task Tracker</h2>
+        <form id="task-form">
+            <input type="text" id="task-input" placeholder="Add a new task..." required>
+            <button type="submit">Add</button>
+        </form>
+        <ul id="task-list"></ul>
+    </div>
+    <script>
+        const taskForm = document.getElementById('task-form');
+        const taskInput = document.getElementById('task-input');
+        const taskList = document.getElementById('task-list');
+
+        function createTaskElement(taskText, completed = false) {
+            const li = document.createElement('li');
+            if (completed) li.classList.add('completed');
+            li.textContent = taskText;
+
+            const actions = document.createElement('span');
+            actions.className = 'actions';
+
+            const completeBtn = document.createElement('button');
+            completeBtn.textContent = completed ? 'Undo' : 'Complete';
+            completeBtn.className = 'complete';
+            completeBtn.onclick = function() {
+                li.classList.toggle('completed');
+                completeBtn.textContent = li.classList.contains('completed') ? 'Undo' : 'Complete';
+                saveTasks();
+            };
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.onclick = function() {
+                li.remove();
+                saveTasks();
+            };
+
+            actions.appendChild(completeBtn);
+            actions.appendChild(deleteBtn);
+            li.appendChild(actions);
+
+            return li;
+        }
+
+        function saveTasks() {
+            const tasks = [];
+            taskList.querySelectorAll('li').forEach(li => {
+                tasks.push({
+                    text: li.childNodes[0].textContent,
+                    completed: li.classList.contains('completed')
+                });
+            });
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        function loadTasks() {
+            const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+            tasks.forEach(task => {
+                const li = createTaskElement(task.text, task.completed);
+                taskList.appendChild(li);
+            });
+        }
+
+        taskForm.onsubmit = function(e) {
+            e.preventDefault();
+            const taskText = taskInput.value.trim();
+            if (taskText) {
+                const li = createTaskElement(taskText);
+                taskList.appendChild(li);
+                saveTasks();
+                taskInput.value = '';
+            }
+        };
+
+        loadTasks();
+    </script>
+</body>
+</html>

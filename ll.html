@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Women Safety Web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary-color: #fff;
+      --accent-color: #ffd700;
+      --overlay-bg: rgba(0, 0, 0, 0.6);
+      --card-bg: rgba(255, 255, 255, 0.1);
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--primary-color);
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .overlay {
+      background: var(--overlay-bg);
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 1.5rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 2rem 1rem;
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 300px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-card h3 {
+      color: var(--accent-color);
+      margin-bottom: 0.8rem;
+      font-size: 1.3rem;
+    }
+
+    .button-container {
+      text-align: center;
+      margin: 2rem;
+    }
+
+    .sos-button,
+    .location-button {
+      display: inline-block;
+      margin: 1rem;
+      padding: 1rem 2rem;
+      background-color: red;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .location-button {
+      background-color: #007bff;
+    }
+
+    .sos-button:hover {
+      background-color: darkred;
+    }
+
+    .location-button:hover {
+      background-color: #0056b3;
+    }
+
+    #location-output {
+      text-align: center;
+      color: #ffd700;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <header>
+      <h1>Women Safety Web</h1>
+      <p>Empowering women with technology for a safer tomorrow. Our platform provides essential tools and resources to ensure safety, support, and awareness for women everywhere.</p>
+    </header>
+
+    <section class="features">
+      <div class="feature-card">
+        <h3>Emergency Alert</h3>
+        <p>Send instant SOS alerts with your location to trusted contacts in case of danger.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Live Location Sharing</h3>
+        <p>Share your real-time location with family and friends for added security during travel.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Helpline Directory</h3>
+        <p>Access a list of important helpline numbers and resources for immediate assistance.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Safety Tips</h3>
+        <p>Stay informed with practical safety tips and self-defense guides curated by experts.</p>
+      </div>
+    </section>
+
+    <div class="button-container">
+      <button class="sos-button" onclick="sendSOS()">🚨 Send SOS Alert</button>
+      <button class="location-button" onclick="getLocation()">📍 Share Live Location</button>
+      <button class="location-button" onclick="shareWhatsApp()">📤 Share via WhatsApp</button>
+      <button class="location-button" onclick="shareSMS()">📱 Share via SMS</button>
+      <button class="location-button" onclick="shareEmail()">📧 Share via Email</button>
+      <button class="location-button" onclick="startLiveTracking()">🔁 Start Live Tracking</button>
+      <div id="location-output"></div>
+    </div>
+  </div>
+
+  <script>
+    function sendSOS() {
+      alert("🚨 SOS Alert Sent!\nYour emergency message has been triggered and your location is being shared.");
+    }
+
+    function getLocation() {
+      const output = document.getElementById("location-output");
+
+      if (!navigator.geolocation) {
+        output.innerHTML = "Geolocation is not supported by your browser.";
+        return;
+      }
+
+      output.innerHTML = "Getting your location...";
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const link = `https://www.google.com/maps?q=${lat},${lon}`;
+
+          output.innerHTML = `
+            <p><strong>Latitude:</strong> ${lat.toFixed(5)}<br>
+            <strong>Longitude:</strong> ${lon.toFixed(5)}</p>
+            <p><a href="${link}" target="_blank" style="color: #ffd700;">📍 View on Google Maps</a></p>
+          `;
+        },
+        () => {
+          output.innerHTML = "Unable to retrieve location.";
+        }
+      );
+    }
+
+    function shareWhatsApp() {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const message = `I'm here: https://www.google.com/maps?q=${lat},${lon}`;
+          const whatsappURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
+          window.open(whatsappURL, '_blank');
+        },
+        () => {
+          alert("Location not available.");
+        }
+      );
+    }
+
+    function shareSMS() {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const message = `I'm here: https://www.google.com/maps?q=${lat},${lon}`;
+          const smsURL = `sms:?body=${encodeURIComponent(message)}`;
+          window.open(smsURL, '_blank');
+        },
+        () => {
+          alert("Unable to get your location.");
+        }
+      );
+    }
+
+    function shareEmail() {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const subject = "Emergency Location";
+          const body = `I'm here: https://www.google.com/maps?q=${lat},${lon}`;
+          const emailURL = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          window.open(emailURL, '_blank');
+        },
+        () => {
+          alert("Unable to get your location.");
+        }
+      );
+    }
+
+    function startLiveTracking() {
+      const output = document.getElementById("location-output");
+
+      if (!navigator.geolocation) {
+        output.innerHTML = "Geolocation is not supported.";
+        return;
+      }
+
+      output.innerHTML = "Starting live location tracking...";
+
+      setInterval(() => {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            const link = `https://www.google.com/maps?q=${lat},${lon}`;
+
+            output.innerHTML = `
+              <p><strong>Live Location:</strong><br>
+              Lat: ${lat.toFixed(5)}<br>
+              Lon: ${lon.toFixed(5)}</p>
+              <p><a href="${link}" target="_blank" style="color: #ffd700;">📍 Google Maps</a></p>
+            `;
+          },
+          () => {
+            output.innerHTML = "Live tracking failed.";
+          }
+        );
+      }, 10000); // every 10 seconds
+    }
+  </script>
+</body>
+</html>
